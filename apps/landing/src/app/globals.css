@@ -376,3 +376,35 @@ nav::-webkit-scrollbar { display: none; }
   .promo-play span { border-width: 12px 0 12px 19px; margin-left: 5px; }
   .promo-label { right: 10px; bottom: 10px; padding: 6px 12px; font-size: 12.5px; }
 }
+
+/* ── Get started: the sign-up page, in the home page's look ───── */
+.gs { background: #F7F7F9; min-height: 100vh; }
+.gs-row { max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (min-width: 900px) { .gs-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; } }
+.gs-copy h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; color: #111827; margin: 20px 0 0; }
+.gs-copy h1 em { font-style: normal; background: linear-gradient(90deg, #E91E78 0%, #FB5B3C 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gs-lead { font-size: 16.5px; line-height: 1.7; color: #6B7280; margin: 16px 0 0; max-width: 540px; }
+.gs-plan { margin-top: 28px; background: #fff; border: 1px solid #ECECEF; border-radius: 18px; padding: 26px 28px; }
+.gs-price { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+.gs-price strong { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: #111827; }
+.gs-price span { font-size: 13.5px; color: #9CA3AF; }
+.gs-plan .home-go { margin-top: 18px; }
+.gs-ticks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.gs-ticks li { position: relative; padding-left: 28px; font-size: 14.5px; line-height: 1.5; color: #374151; }
+.gs-ticks li::before { content: '\2713'; position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #E91E78; background: #FDE9F2; }
+.gs-promises { margin-top: 26px; }
+.gs-form { background: #fff; border: 1px solid #ECECEF; border-radius: 22px; padding: 34px; box-shadow: 0 30px 70px rgba(17,24,39,0.10); }
+.gs-form h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin: 0; }
+.gs-form-lead { font-size: 14.5px; line-height: 1.6; color: #6B7280; margin: 8px 0 0; }
+.gs-form form { display: flex; flex-direction: column; gap: 18px; margin-top: 26px; }
+.gs-field { display: flex; flex-direction: column; gap: 7px; }
+.gs-field > span { font-size: 13.5px; font-weight: 600; color: #374151; }
+.gs-field input { width: 100%; box-sizing: border-box; border: 1px solid #E5E7EB; background: #F9FAFB; border-radius: 11px; padding: 13px 15px; font: inherit; font-size: 15px; color: #111827; outline: none; transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease; }
+.gs-field input:focus { border-color: #E91E78; background: #fff; box-shadow: 0 0 0 4px rgba(233,30,120,0.12); }
+.gs-field small { font-size: 12.5px; color: #9CA3AF; }
+.gs-field small.err { color: #C0392B; }
+.gs-submit { margin-top: 6px; border: 0; border-radius: 11px; padding: 15px 28px; font: inherit; font-size: 15.5px; font-weight: 700; color: #fff; cursor: pointer; background: linear-gradient(90deg, #E91E78 0%, #FB5B3C 100%); box-shadow: 0 10px 26px rgba(233,30,120,0.32); transition: filter 150ms ease, transform 150ms ease; }
+.gs-submit:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.gs-submit:disabled { background: #D1D5DB; box-shadow: none; cursor: not-allowed; }
+.gs-fine { font-size: 12px; line-height: 1.6; color: #9CA3AF; margin: 0; }
+@media (max-width: 640px) { .gs-row { padding: 40px 16px 64px; } .gs-form { padding: 24px 20px; border-radius: 18px; } }
