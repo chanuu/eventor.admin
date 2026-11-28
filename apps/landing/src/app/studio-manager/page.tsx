@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import AlbumEmbed from '@/components/AlbumEmbed';
 import Film from '@/components/Film';
 import Shot from '@/components/Shot';
+import RetouchCompare from '@/components/RetouchCompare';
 import SiteFooter from '@/components/SiteFooter';
 import SiteNav from '@/components/SiteNav';
 
@@ -167,7 +168,7 @@ export default function StudioManagerPage() {
           </p>
         </div>
         <Window title="Magic Retouch">
-          <Shot name="retouch" alt="Magic Retouch with a before and after line across a portrait, and the Magic skin sliders" />
+          <RetouchCompare alt="Magic Retouch in Eventor Studio Manager, with the Magic skin sliders" />
         </Window>
         <div className="sm-grid">
           {[
