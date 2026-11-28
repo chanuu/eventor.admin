@@ -426,3 +426,20 @@ nav::-webkit-scrollbar { display: none; }
 @keyframes rcNudge { 0%, 100% { margin-left: 0; } 25% { margin-left: -10px; } 75% { margin-left: 10px; } }
 @media (prefers-reduced-motion: reduce) { .rc-area:not(.moved) .rc-knob { animation: none; } }
 @media (max-width: 640px) { .rc-knob { width: 30px; height: 30px; } .rc-knob svg { width: 14px; height: 14px; } .rc-tag { top: 6px; font-size: 10px; padding: 4px 8px; } .rc-before { left: 6px; } .rc-after { right: 6px; } }
+
+/* ── Studio Manager: download ─────────────────────────────────── */
+.sm-hero .sm-small a { color: #FF8DBA; text-decoration: underline; text-underline-offset: 3px; }
+.dl-grid { max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (min-width: 760px) { .dl-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dl-card { display: flex; flex-direction: column; gap: 20px; background: #17181e; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 26px; }
+.dl-head { display: flex; align-items: center; gap: 16px; }
+.dl-icon { flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, rgba(233,30,120,0.35), rgba(251,91,60,0.25)); border: 1px solid rgba(255,255,255,0.1); }
+.dl-head h3 { font-size: 20px; margin: 0; }
+.dl-head p { font-size: 14px; color: #8A8F9B; margin: 4px 0 0; }
+.dl-button { text-align: center; }
+.dl-note { font-size: 13.5px; line-height: 1.6; color: #B8BCC6; background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.25); border-radius: 12px; padding: 12px 14px; }
+.dl-note strong { display: block; color: #FCD34D; font-weight: 700; margin-bottom: 2px; }
+.dl-note b { color: #fff; font-weight: 600; }
+.sm .dl-foot { max-width: 640px; margin: 22px auto 0; text-align: center; font-size: 13.5px; color: #7D828E; }
+.sm .dl-soon { max-width: 940px; margin: 0 auto 22px; text-align: center; font-size: 14.5px; color: #FCD34D; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 12px 16px; }
+.dl-soon a { color: #fff; text-decoration: underline; }
