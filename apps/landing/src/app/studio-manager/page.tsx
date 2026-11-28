@@ -77,7 +77,7 @@ export default function StudioManagerPage() {
       <header className="sm-hero">
         <div className="sm-hero-copy">
           <span className="sm-eyebrow">Eventor Studio Manager · Windows and macOS</span>
-          <h1>Wedding albums, designed in an <em>afternoon</em>.</h1>
+          <h1>Wedding albums, designed in a <em>minute</em>.</h1>
           <p>
             Lay out a whole album from a folder of photos, retouch faces, make the thank you cards,
             and send it all to print or to your client. One app, made for Sri Lankan studios.
