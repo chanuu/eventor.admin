@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import AlbumEmbed from '@/components/AlbumEmbed';
+import DownloadSoon from '@/components/DownloadSoon';
 import Film from '@/components/Film';
 import Shot from '@/components/Shot';
+import RetouchCompare from '@/components/RetouchCompare';
 import SiteFooter from '@/components/SiteFooter';
 import SiteNav from '@/components/SiteNav';
 
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS: [string, string][] = [
-  ['#albums', 'Albums'], ['#retouch', 'Retouch'], ['#cards', 'Cards'], ['#print', 'Print'], ['#digital-album', 'Digital album'], ['#faq', 'Questions'],
+  ['#albums', 'Albums'], ['#retouch', 'Retouch'], ['#cards', 'Cards'], ['#print', 'Print'], ['#digital-album', 'Digital album'], ['#download', 'Download'], ['#faq', 'Questions'],
 ];
 
 /** A sample album, shown live on the page. */
@@ -77,7 +79,7 @@ export default function StudioManagerPage() {
       <header className="sm-hero">
         <div className="sm-hero-copy">
           <span className="sm-eyebrow">Eventor Studio Manager · Windows and macOS</span>
-          <h1>Wedding albums, designed in an <em>afternoon</em>.</h1>
+          <h1>Wedding albums, designed in a <em>minute</em>.</h1>
           <p>
             Lay out a whole album from a folder of photos, retouch faces, make the thank you cards,
             and send it all to print or to your client. One app, made for Sri Lankan studios.
@@ -86,7 +88,7 @@ export default function StudioManagerPage() {
             <a href="/get-started" className="sm-primary cta-beat">Get started</a>
             <Film src="/studio/studio-manager-film.mp4" poster="/studio/studio-manager-film-poster.webp" label="Watch it work" className="sm-secondary" />
           </div>
-          <p className="sm-small">Part of your Eventor plan · Works offline · New features arrive as free updates</p>
+          <p className="sm-small">Part of your Eventor plan · Works offline · <a href="#download">Download for Windows or Mac</a></p>
         </div>
         <div className="sm-hero-shot">
           <Window title="Sajini & Achala · 12 spreads">
@@ -167,7 +169,7 @@ export default function StudioManagerPage() {
           </p>
         </div>
         <Window title="Magic Retouch">
-          <Shot name="retouch" alt="Magic Retouch with a before and after line across a portrait, and the Magic skin sliders" />
+          <RetouchCompare alt="Magic Retouch in Eventor Studio Manager, with the Magic skin sliders" />
         </Window>
         <div className="sm-grid">
           {[
@@ -284,6 +286,60 @@ export default function StudioManagerPage() {
         </div>
       </section>
 
+      {/* ── DOWNLOAD ── */}
+      <section id="download" className="sm-section">
+        <div className="sm-center">
+          <span className="sm-kicker">Download</span>
+          <h2>Install Studio Manager.</h2>
+          <p>
+            Free to download. Sign in with your Eventor account to start designing. New versions
+            arrive inside the app, so you only install it once.
+          </p>
+        </div>
+        <DownloadSoon />
+        <div className="dl-grid">
+          <div className="dl-card">
+            <div className="dl-head">
+              <span className="dl-icon" aria-hidden>
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M3 5.1 10.4 4v7.2H3zm8.4-1.2L21 2.5v8.7h-9.6zM3 12.8h7.4V20L3 18.9zm8.4 0H21v8.7l-9.6-1.4z" /></svg>
+              </span>
+              <div>
+                <h3>Windows</h3>
+                <p>Windows 10 or 11, 64-bit</p>
+              </div>
+            </div>
+            <a href="/download/windows" className="sm-primary dl-button">Download for Windows</a>
+            <div className="dl-note">
+              <strong>You may see a security warning.</strong> The app is not code-signed yet, so
+              Windows SmartScreen may say it is from an unknown publisher. Choose{' '}
+              <b>More info</b>, then <b>Run anyway</b>.
+            </div>
+          </div>
+
+          <div className="dl-card">
+            <div className="dl-head">
+              <span className="dl-icon" aria-hidden>
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z" /></svg>
+              </span>
+              <div>
+                <h3>Mac</h3>
+                <p>macOS 11 or later, Apple Silicon and Intel</p>
+              </div>
+            </div>
+            <a href="/download/mac" className="sm-primary dl-button">Download for Mac</a>
+            <div className="dl-note">
+              <strong>You may see a security warning.</strong> The app is not signed by Apple yet,
+              so macOS may say it cannot check it. Open <b>System Settings</b>, then{' '}
+              <b>Privacy &amp; Security</b>, and choose <b>Open Anyway</b> next to Eventor Studio Manager.
+            </div>
+          </div>
+        </div>
+        <p className="dl-foot">
+          The warning is only about the missing signature. The installer comes straight from Eventor,
+          and signed versions are on the way.
+        </p>
+      </section>
+
       {/* ── FAQ ── */}
       <section id="faq" className="sm-section sm-tint">
         <div className="sm-faq">
@@ -307,7 +363,7 @@ export default function StudioManagerPage() {
           <p>Sign up for Eventor, choose the plan with Studio Manager, and install it on your computer.</p>
           <div className="sm-actions">
             <a href="/get-started" className="sm-light">Get started</a>
-            <Film src="/studio/studio-manager-film.mp4" poster="/studio/studio-manager-film-poster.webp" label="Watch it work" className="sm-ghost" />
+            <a href="#download" className="sm-ghost">Download</a>
           </div>
         </div>
       </section>
