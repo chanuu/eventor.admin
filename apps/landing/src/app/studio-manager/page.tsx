@@ -28,6 +28,10 @@ const TICKER = [
 
 const FAQ = [
   {
+    q: 'How much does it cost?',
+    a: 'Studio Manager comes with every Eventor plan: Basic at Rs. 2,350 a month, Studio at Rs. 5,000, or Loyalty, which you pay with points from the digital albums you sell. Your first month is free, and when a plan ends the app asks you to renew before you design again. Your albums stay safe on your computer.',
+  },
+  {
     q: 'Which computers does it run on?',
     a: 'Windows and macOS. Install it on as many computers as your Eventor plan allows, and move it from one to another by removing the old one in the app.',
   },
@@ -88,7 +92,7 @@ export default function StudioManagerPage() {
             <a href="/get-started" className="sm-primary cta-beat">Get started</a>
             <Film src="/studio/studio-manager-film.mp4" poster="/studio/studio-manager-film-poster.webp" label="Watch it work" className="sm-secondary" />
           </div>
-          <p className="sm-small">Part of your Eventor plan · Works offline · <a href="#download">Download for Windows or Mac</a></p>
+          <p className="sm-small">First month free · From Rs. 2,350 a month · <a href="/crm#pricing">Plans</a> · <a href="#download">Download for Windows or Mac</a></p>
         </div>
         <div className="sm-hero-shot">
           <Window title="Sajini & Achala · 12 spreads">

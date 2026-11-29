@@ -17,7 +17,7 @@ export default function GetStartedPage({
 }) {
   const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL ?? 'https://app.eventorcrm.com';
   const selected = PLANS.find((p) => p.name.toLowerCase() === (searchParams.plan ?? '').toLowerCase())
-    ?? PLANS[1];
+    ?? PLANS[0];
 
   return (
     <div className="gs">
@@ -29,8 +29,8 @@ export default function GetStartedPage({
           <span className="home-eyebrow">Start your studio</span>
           <h1>Set up Eventor in a couple of <em>minutes</em>.</h1>
           <p className="gs-lead">
-            You get your own studio workspace, a branded client portal and 14 days free. No card needed to
-            start, and add billing when you are ready.
+            You get your own studio workspace, a branded client portal, Studio Manager and your first
+            month free. No card needed to start, and add billing when you are ready.
           </p>
 
           <div className="gs-plan">
