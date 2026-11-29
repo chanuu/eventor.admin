@@ -3,13 +3,13 @@ import { NextResponse } from 'next/server';
 /**
  * /download/windows and /download/mac: send the visitor straight to the newest installer.
  *
- * Installers are attached to the published GitHub release of the app, with the version in
- * their names, so this looks the newest one up rather than hard-coding a file. Drafts are
- * not visible here, so nothing downloads until a release is published on purpose. When
- * there is none yet, or GitHub cannot be reached, the visitor lands back on the page with
- * a note.
+ * The app's own repo is private, so its installers are published to a public repo that holds
+ * only releases. Their names include the version, so this looks the newest one up rather
+ * than hard-coding a file. Drafts are not visible here, so nothing downloads until a
+ * release is published on purpose. When there is none yet, or GitHub cannot be reached,
+ * the visitor lands back on the page with a note.
  */
-const REPO = 'chanuu/eventor-album-designer';
+const REPO = 'chanuu/eventor-studio-manager-releases';
 
 const PICK: Record<string, (name: string) => boolean> = {
   windows: (n) => /-setup\.exe$/i.test(n),
