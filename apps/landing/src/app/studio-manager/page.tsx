@@ -6,6 +6,7 @@ import Shot from '@/components/Shot';
 import RetouchCompare from '@/components/RetouchCompare';
 import SiteFooter from '@/components/SiteFooter';
 import SiteNav from '@/components/SiteNav';
+import { PLANS } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Eventor Studio Manager - album design and retouching for photographers',
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS: [string, string][] = [
-  ['#albums', 'Albums'], ['#retouch', 'Retouch'], ['#cards', 'Cards'], ['#print', 'Print'], ['#digital-album', 'Digital album'], ['#download', 'Download'], ['#faq', 'Questions'],
+  ['#albums', 'Albums'], ['#retouch', 'Retouch'], ['#cards', 'Cards'], ['#print', 'Print'], ['#digital-album', 'Digital album'], ['#pricing', 'Pricing'], ['#download', 'Download'], ['#faq', 'Questions'],
 ];
 
 /** A sample album, shown live on the page. */
@@ -287,6 +288,36 @@ export default function StudioManagerPage() {
               <a href="/crm" className="sm-secondary">See Eventor CRM</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── PRICING ── */}
+      <section id="pricing" className="sm-section">
+        <div className="sm-center">
+          <span className="sm-kicker">Pricing</span>
+          <h2>Studio Manager comes with every plan.</h2>
+          <p>Your first month is free. After that, pay monthly in LKR, or pay with the digital albums you sell.</p>
+        </div>
+        <div className="smp-grid">
+          {PLANS.map((p) => (
+            <div key={p.name} className={`smp-card${p.dark ? ' featured' : ''}`}>
+              <span className="smp-name">{p.name}</span>
+              <div className="smp-price"><strong>{p.price}</strong><span>/ month</span></div>
+              <p className="smp-desc">{p.desc}</p>
+              <ul className="sm-ticks smp-ticks">
+                {p.features.map((f) => <li key={f}>{f}</li>)}
+              </ul>
+              <a href={`/get-started?plan=${p.name.toLowerCase()}`} className={p.dark ? 'sm-primary smp-cta' : 'sm-secondary smp-cta'}>{p.cta}</a>
+            </div>
+          ))}
+        </div>
+        <div className="smp-loyalty">
+          <strong>How Loyalty points work</strong>
+          <p>
+            Each digital album you publish to a client earns <b>10 points</b>, once per album. A month
+            of Loyalty uses 10, so one album a month keeps you going and <b>12 albums cover a year</b>.
+            If a month starts without enough points, you get <b>one extra month</b> to reach 20.
+          </p>
         </div>
       </section>
 
