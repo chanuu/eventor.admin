@@ -245,21 +245,22 @@ export const SCHEDULE_ROWS = [
   { date: '3 Jun', title: 'Corporate shoot', meta: 'Cinnamon Grand · 10:00 AM', crew: '2 crew', bg: '#FDF0E2', fg: '#a8631f' },
 ];
 
+/** The plans on sale. Prices and features match the `plans` table. */
 export const PLANS = [
   {
-    name: 'Solo', price: 'Rs. 2,900', desc: 'For a single photographer getting organised.',
-    features: ['20 active events', 'Client portal & agreements', '50 GB gallery storage', 'Payments & receipts'],
-    cta: 'Start free trial', dark: false,
+    name: 'Basic', price: 'Rs. 2,350', desc: 'Run your studio and design albums. Your first month is free.',
+    features: ['Studio Manager desktop app', 'Client portal & agreements', 'Photo proofing & galleries', 'Digital albums', 'Payments & receipts'],
+    cta: 'Start your free month', dark: false,
   },
   {
-    name: 'Studio', price: 'Rs. 6,900', desc: 'For studios with a crew and a full calendar.',
-    features: ['Unlimited events', 'Photo proofing & album builder', '500 GB storage', 'Crew scheduling', 'Branded portal domain'],
-    cta: 'Subscribe Now', dark: true,
+    name: 'Studio', price: 'Rs. 5,000', desc: 'For studios with a crew and a full calendar.',
+    features: ['Everything in Basic', 'Crew scheduling', 'Staff & roles', 'Unlimited events', '500 GB storage', 'Branded portal domain'],
+    cta: 'Start your free month', dark: true,
   },
   {
-    name: 'Network', price: 'Rs. 14,900', desc: 'For multi-branch studios and franchises.',
-    features: ['Multiple studios & teams', 'Listing on the Eventor directory', '2 TB storage', 'Priority support', 'API access'],
-    cta: 'Talk to sales', dark: false,
+    name: 'Loyalty', price: '10 points', desc: 'Basic, paid with the albums you sell instead of money.',
+    features: ['Everything in Basic', '10 points for each digital album you sell', 'One album pays for a month', '12 albums cover a whole year', 'An extra month if you run short'],
+    cta: 'Start with Loyalty', dark: false,
   },
 ];
 

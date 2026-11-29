@@ -338,7 +338,7 @@ export default function CrmPage() {
       <div id="pricing" style={{ background: '#F7F7F9', padding: '96px 32px' }}>
         <div style={{ maxWidth: 1160, margin: '0 auto', textAlign: 'center' }}>
           <div style={h2}>Simple Studio Pricing</div>
-          <div style={sub}>Billed monthly in LKR. Cancel any time.</div>
+          <div style={sub}>Your first month is free. Billed monthly in LKR after that. Cancel any time.</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 24, marginTop: 52, textAlign: 'left' }}>
             {PLANS.map((p) => (
               <div key={p.name} style={{
@@ -371,6 +371,14 @@ export default function CrmPage() {
               </div>
             ))}
           </div>
+          <div style={{ maxWidth: 760, margin: '40px auto 0', textAlign: 'left', background: '#ffffff', border: '1px solid #ECECEF', borderRadius: 16, padding: '24px 28px' }}>
+            <div style={{ fontSize: 16, fontWeight: 800, color: '#111827' }}>How Loyalty points work</div>
+            <div style={{ display: 'grid', gap: 8, marginTop: 12, fontSize: 14, lineHeight: 1.6, color: '#4B5563' }}>
+              <div>Each digital album you publish to a client earns <b>10 points</b>, once per album.</div>
+              <div>Each month of Loyalty uses <b>10 points</b>, so one album a month keeps you going, and <b>12 albums cover a whole year</b>.</div>
+              <div>If a month starts without enough points, you get <b>one extra month</b>. Reach 20 points by its end to cover both months.</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -386,7 +394,7 @@ export default function CrmPage() {
             Run your whole studio from one place
           </div>
           <div style={{ fontSize: 15.5, color: '#D1D5DB', marginTop: 16, lineHeight: 1.7 }}>
-            Start free for 14 days. Import your current bookings and send your first client portal today.
+            Your first month is free. Import your current bookings and send your first client portal today.
           </div>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', marginTop: 32, flexWrap: 'wrap' }}>
             <a href="/get-started" style={{ background: '#FB5B3C', color: '#0F3D2E', fontSize: 14, fontWeight: 700, padding: '16px 34px' }}>Subscribe Now</a>
