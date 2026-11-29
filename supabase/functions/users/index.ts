@@ -19,7 +19,7 @@ const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
 /** Plan a brand-new studio starts on. Must match a key in `plans`. */
-const DEFAULT_PLAN_KEY = 'solo';
+const DEFAULT_PLAN_KEY = 'basic';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -164,6 +164,7 @@ async function signup(body: any) {
 
   // plan_key is what matters: has_feature() joins plan_features on it, so a
   // NULL leaves the studio with no features and the whole app looks broken.
+  // The database starts the free first month when the row is created.
   const { error: subError } = await db.from('subscriptions').insert({
     studio_id: studioId,
     plan_key: DEFAULT_PLAN_KEY,
