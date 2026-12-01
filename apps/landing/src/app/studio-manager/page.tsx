@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import AlbumEmbed from '@/components/AlbumEmbed';
 import DownloadSoon from '@/components/DownloadSoon';
-import Film from '@/components/Film';
 import Shot from '@/components/Shot';
 import RetouchCompare from '@/components/RetouchCompare';
 import SiteFooter from '@/components/SiteFooter';
 import SiteNav from '@/components/SiteNav';
+import { PLANS } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Eventor Studio Manager - album design and retouching for photographers',
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS: [string, string][] = [
-  ['#albums', 'Albums'], ['#retouch', 'Retouch'], ['#cards', 'Cards'], ['#print', 'Print'], ['#digital-album', 'Digital album'], ['#download', 'Download'], ['#faq', 'Questions'],
+  ['#albums', 'Albums'], ['#retouch', 'Retouch'], ['#cards', 'Cards'], ['#print', 'Print'], ['#digital-album', 'Digital album'], ['#pricing', 'Pricing'], ['#download', 'Download'], ['#faq', 'Questions'],
 ];
 
 /** A sample album, shown live on the page. */
@@ -90,14 +90,26 @@ export default function StudioManagerPage() {
           </p>
           <div className="sm-actions">
             <a href="/get-started" className="sm-primary cta-beat">Get started</a>
-            <Film src="/studio/studio-manager-film.mp4" poster="/studio/studio-manager-film-poster.webp" label="Watch it work" className="sm-secondary" />
+            <a href="#download" className="sm-secondary sm-download-cta">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
+              Download
+            </a>
           </div>
-          <p className="sm-small">First month free · From Rs. 2,350 a month · <a href="/crm#pricing">Plans</a> · <a href="#download">Download for Windows or Mac</a></p>
+          <p className="sm-small">First month free · From Rs. 2,350 a month · <a href="#pricing">Plans</a> · Windows and Mac</p>
         </div>
         <div className="sm-hero-shot">
-          <Window title="Sajini & Achala · 12 spreads">
-            <Shot name="spread-1" alt="Eventor Studio Manager showing a wedding album spread, with the spread list along the bottom" eager />
-          </Window>
+          <div className="sm-video sm-hero-video">
+            <video
+              src="/studio/studio-manager-film.mp4"
+              poster="/studio/studio-manager-film-poster.webp"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Eventor Studio Manager laying out a wedding album, retouching and making cards"
+            />
+          </div>
         </div>
       </header>
 
@@ -287,6 +299,36 @@ export default function StudioManagerPage() {
               <a href="/crm" className="sm-secondary">See Eventor CRM</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── PRICING ── */}
+      <section id="pricing" className="sm-section">
+        <div className="sm-center">
+          <span className="sm-kicker">Pricing</span>
+          <h2>Studio Manager comes with every plan.</h2>
+          <p>Your first month is free. After that, pay monthly in LKR, or pay with the digital albums you sell.</p>
+        </div>
+        <div className="smp-grid">
+          {PLANS.map((p) => (
+            <div key={p.name} className={`smp-card${p.dark ? ' featured' : ''}`}>
+              <span className="smp-name">{p.name}</span>
+              <div className="smp-price"><strong>{p.price}</strong><span>/ month</span></div>
+              <p className="smp-desc">{p.desc}</p>
+              <ul className="sm-ticks smp-ticks">
+                {p.features.map((f) => <li key={f}>{f}</li>)}
+              </ul>
+              <a href={`/get-started?plan=${p.name.toLowerCase()}`} className={p.dark ? 'sm-primary smp-cta' : 'sm-secondary smp-cta'}>{p.cta}</a>
+            </div>
+          ))}
+        </div>
+        <div className="smp-loyalty">
+          <strong>How Loyalty points work</strong>
+          <p>
+            Each digital album you publish to a client earns <b>10 points</b>, once per album. A month
+            of Loyalty uses 10, so one album a month keeps you going and <b>12 albums cover a year</b>.
+            If a month starts without enough points, you get <b>one extra month</b> to reach 20.
+          </p>
         </div>
       </section>
 
