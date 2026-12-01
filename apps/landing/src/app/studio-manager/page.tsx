@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import AlbumEmbed from '@/components/AlbumEmbed';
 import DownloadSoon from '@/components/DownloadSoon';
-import Film from '@/components/Film';
 import Shot from '@/components/Shot';
 import RetouchCompare from '@/components/RetouchCompare';
 import SiteFooter from '@/components/SiteFooter';
@@ -90,14 +89,26 @@ export default function StudioManagerPage() {
           </p>
           <div className="sm-actions">
             <a href="/get-started" className="sm-primary cta-beat">Get started</a>
-            <Film src="/studio/studio-manager-film.mp4" poster="/studio/studio-manager-film-poster.webp" label="Watch it work" className="sm-secondary" />
+            <a href="#download" className="sm-secondary sm-download-cta">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
+              Download
+            </a>
           </div>
-          <p className="sm-small">First month free · From Rs. 2,350 a month · <a href="/crm#pricing">Plans</a> · <a href="#download">Download for Windows or Mac</a></p>
+          <p className="sm-small">First month free · From Rs. 2,350 a month · <a href="/crm#pricing">Plans</a> · Windows and Mac</p>
         </div>
         <div className="sm-hero-shot">
-          <Window title="Sajini & Achala · 12 spreads">
-            <Shot name="spread-1" alt="Eventor Studio Manager showing a wedding album spread, with the spread list along the bottom" eager />
-          </Window>
+          <div className="sm-video sm-hero-video">
+            <video
+              src="/studio/studio-manager-film.mp4"
+              poster="/studio/studio-manager-film-poster.webp"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Eventor Studio Manager laying out a wedding album, retouching and making cards"
+            />
+          </div>
         </div>
       </header>
 
