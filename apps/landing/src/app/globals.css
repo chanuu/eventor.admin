@@ -464,3 +464,5 @@ nav::-webkit-scrollbar { display: none; }
 .smp-loyalty strong { color: #fff; font-size: 15px; }
 .sm .smp-loyalty p { font-size: 14.5px; line-height: 1.65; color: #A2A5AE; margin: 6px 0 0; }
 .smp-loyalty b { color: #fff; font-weight: 600; }
+.sm .dl-guide { margin-top: 10px; }
+.dl-guide a { color: #FF8DBA; text-decoration: underline; text-underline-offset: 3px; }

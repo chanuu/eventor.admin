@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import AlbumEmbed from '@/components/AlbumEmbed';
 import DownloadSoon from '@/components/DownloadSoon';
+import DownloadButton from '@/components/DownloadButton';
+import { GUIDES } from '@/lib/guides';
 import Shot from '@/components/Shot';
 import RetouchCompare from '@/components/RetouchCompare';
 import SiteFooter from '@/components/SiteFooter';
@@ -354,7 +356,7 @@ export default function StudioManagerPage() {
                 <p>Windows 10 or 11, 64-bit</p>
               </div>
             </div>
-            <a href="/download/windows" className="sm-primary dl-button">Download for Windows</a>
+            <DownloadButton href="/download/windows" className="sm-primary dl-button">Download for Windows</DownloadButton>
             <div className="dl-note">
               <strong>You may see a security warning.</strong> The app is not code-signed yet, so
               Windows SmartScreen may say it is from an unknown publisher. Choose{' '}
@@ -372,7 +374,7 @@ export default function StudioManagerPage() {
                 <p>macOS 11 or later, Apple Silicon and Intel</p>
               </div>
             </div>
-            <a href="/download/mac" className="sm-primary dl-button">Download for Mac</a>
+            <DownloadButton href="/download/mac" className="sm-primary dl-button">Download for Mac</DownloadButton>
             <div className="dl-note">
               <strong>You may see a security warning.</strong> The app is not signed by Apple yet,
               so macOS may say it cannot check it. Open <b>System Settings</b>, then{' '}
@@ -383,6 +385,11 @@ export default function StudioManagerPage() {
         <p className="dl-foot">
           The warning is only about the missing signature. The installer comes straight from Eventor,
           and signed versions are on the way.
+        </p>
+        <p className="dl-foot dl-guide">
+          The getting-started guide downloads with the app. If it did not, get it here:{' '}
+          <a href={GUIDES.en.href} download={GUIDES.en.file}>English</a> ·{' '}
+          <a href={GUIDES.si.href} download={GUIDES.si.file} lang="si">සිංහල</a> (PDF)
         </p>
       </section>
 
