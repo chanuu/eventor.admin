@@ -89,14 +89,36 @@ Deno.serve(async (req) => {
 
 // ─── Signup ─────────────────────────────────────────────────────────────────
 
+/**
+ * A mobile number in international form, or null if it does not look like one.
+ * Sri Lankan numbers may be typed as 077 123 4567, 77 123 4567 or +94 77 123 4567;
+ * any other country needs its + code.
+ */
+function normalizePhone(raw: string): string | null {
+  const plus = raw.startsWith('+');
+  const digits = raw.replace(/\D/g, '');
+  if (!plus && /^0\d{9}$/.test(digits)) return `+94${digits.slice(1)}`;
+  if (!plus && /^7\d{8}$/.test(digits)) return `+94${digits}`;
+  if (!plus && /^94\d{9}$/.test(digits)) return `+${digits}`;
+  if (plus && /^\d{8,15}$/.test(digits)) return `+${digits}`;
+  return null;
+}
+
 async function signup(body: any) {
   const studioName = String(body.studioName ?? '').trim();
   const fullName = String(body.fullName ?? '').trim();
   const email = String(body.email ?? '').trim();
   const password = String(body.password ?? '');
+  // Optional here, so sign-up forms from before the mobile field still work; the forms
+  // themselves require it.
+  const rawPhone = String(body.phone ?? '').trim();
+  const phone = rawPhone ? normalizePhone(rawPhone) : null;
 
   if (!studioName || !fullName || !email || password.length < 8) {
     return json({ error: 'All fields are required, with a password of at least 8 characters.' }, 400);
+  }
+  if (rawPhone && !phone) {
+    return json({ error: 'Check the mobile number, for example 077 123 4567.' }, 400);
   }
 
   const db = admin();
@@ -126,7 +148,7 @@ async function signup(body: any) {
   // Inserting the studio fires the trigger that seeds its default roles.
   const { data: studioRaw, error: studioError } = await db
     .from('studios')
-    .insert({ name: studioName, slug: `${slug}-${userId.slice(0, 4)}` })
+    .insert({ name: studioName, slug: `${slug}-${userId.slice(0, 4)}`, phone })
     .select('id')
     .single();
 
