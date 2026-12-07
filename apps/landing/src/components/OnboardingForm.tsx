@@ -14,11 +14,13 @@ export default function OnboardingForm({ adminUrl, plan }: { adminUrl: string; p
   const [studio, setStudio] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [touched, setTouched] = useState(false);
 
   const slug = studio.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const ready = studio.trim().length > 1 && name.trim().length > 1 && emailLooksValid;
+  const phoneLooksValid = phoneOk(phone);
+  const ready = studio.trim().length > 1 && name.trim().length > 1 && emailLooksValid && phoneLooksValid;
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -29,6 +31,7 @@ export default function OnboardingForm({ adminUrl, plan }: { adminUrl: string; p
       studio: studio.trim(),
       name: name.trim(),
       email: email.trim(),
+      phone: phone.trim(),
       plan,
     });
     window.location.href = `${adminUrl.replace(/\/$/, '')}/signup?${params}`;
@@ -69,6 +72,22 @@ export default function OnboardingForm({ adminUrl, plan }: { adminUrl: string; p
           />
         </Field>
 
+        <Field
+          label="Mobile number"
+          hint={touched && phone && !phoneLooksValid ? 'Check this number, for example 077 123 4567.' : 'For WhatsApp help while you set up.'}
+          hintError={touched && !!phone && !phoneLooksValid}
+        >
+          <input
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="077 123 4567"
+            style={input}
+            autoComplete="tel"
+            inputMode="tel"
+          />
+        </Field>
+
         <button type="submit" disabled={!ready} className="gs-submit">
           Continue with the {plan} plan
         </button>
@@ -95,6 +114,14 @@ function Field({ label, hint, hintError, children }: {
       {hint && <small className={hintError ? 'err' : ''}>{hint}</small>}
     </label>
   );
+}
+
+/** A Sri Lankan mobile (077 123 4567, 77…, +94…) or any number with its + country code. */
+function phoneOk(raw: string) {
+  const v = raw.trim();
+  const d = v.replace(/\D/g, '');
+  if (v.startsWith('+')) return d.length >= 8 && d.length <= 15;
+  return /^0\d{9}$/.test(d) || /^7\d{8}$/.test(d) || /^94\d{9}$/.test(d);
 }
 
 /** The look lives in globals.css (`.gs-field input`). */
