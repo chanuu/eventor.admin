@@ -9,7 +9,7 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
   },
   {
     title: 'Eventor',
-    links: [['/', 'Home'], ['/get-started', 'Get started'], ['https://app.eventorcrm.com', 'Sign in']],
+    links: [['/', 'Home'], ['/academy', 'Academy'], ['/get-started', 'Get started'], ['https://app.eventorcrm.com', 'Sign in']],
   },
 ];
 

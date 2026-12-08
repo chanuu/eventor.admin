@@ -1,14 +1,15 @@
 import { T } from '@/lib/content';
 
-type Product = 'studio-manager' | 'crm' | null;
+type Product = 'studio-manager' | 'crm' | 'academy' | null;
 
 const PRODUCTS: { key: Exclude<Product, null>; href: string; label: string }[] = [
   { key: 'studio-manager', href: '/studio-manager', label: 'Studio Manager' },
   { key: 'crm', href: '/crm', label: 'CRM' },
+  { key: 'academy', href: '/academy', label: 'Academy' },
 ];
 
 /**
- * The bar at the top of every page: the two products first, then the current page's own
+ * The bar at the top of every page: the two products and the Academy first, then the current page's own
  * sections, then signing in. `dark` suits the Studio Manager page, which matches the app.
  */
 export default function SiteNav({
