@@ -1,14 +1,22 @@
 /**
  * Eventor Academy: one short video guide per feature.
  *
+ * Video files are not kept in this repo. They live in the media bucket on Backblaze B2
+ * (eventor-media, under academy/), or on YouTube.
+ *
  * To publish a video:
- *   1. Put the file in public/academy/, named after the guide's slug (for example auto-build.mp4).
- *   2. Set `video: '/academy/auto-build.mp4'` and `duration` on its entry below.
- *   3. Optionally give it its own cover: `cover: '/academy/auto-build.webp'` (16:9, about 1280x720).
+ *   1. Upload it to B2 as academy/<slug>.mp4, with its index at the front of the file
+ *      (ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4) so it starts playing straight away.
+ *      Then set `video: b2('first-album.mp4')`. Or, for a YouTube video, set `youtube: '<video id>'`.
+ *   2. Set `duration` on its entry below.
+ *   3. Optionally give it its own cover: `cover: '/academy/first-album.webp'` (16:9, 1600x900).
  *
  * A guide without a video still shows, with its cover, title and "Coming soon".
- * Each guide can be linked to directly: eventorcrm.com/academy#auto-build
+ * Each guide can be linked to directly: eventorcrm.com/academy#first-album
  */
+
+/** Public address of a file in the media bucket's academy/ folder. */
+export const b2 = (file: string) => `https://s3.eu-central-003.backblazeb2.com/eventor-media/academy/${file}`;
 
 export type Product = 'studio-manager' | 'crm';
 
@@ -23,8 +31,14 @@ export type Guide = {
   focus?: string;
   /** The video file, once there is one. */
   video?: string;
+  /** Or a YouTube video id, played in YouTube's own player once the cover is pressed. */
+  youtube?: string;
   /** Length, as shown on the card, for example "3:40". */
   duration?: string;
+  /**
+   * The cover is a finished thumbnail with the title already on it, so the card does not draw its own title over it.
+   */
+  designed?: boolean;
 };
 
 export const PRODUCTS: { key: Product; title: string; lead: string }[] = [
@@ -51,11 +65,14 @@ export const GUIDES: Guide[] = [
     focus: 'center 30%',
   },
   {
-    slug: 'auto-build',
+    slug: 'first-album',
     product: 'studio-manager',
-    title: 'Auto Build an album',
-    blurb: 'Lay out a whole wedding album from a folder of photos in one click.',
-    cover: '/studio/spread-1-1600.webp',
+    title: 'Design your first album',
+    blurb: 'From start to finish: create the album, Auto Build it from a folder of photos, shuffle pages, add text and a cover, and export for print.',
+    cover: '/academy/first-album.webp',
+    youtube: 'O4U_qg98PnU',
+    duration: '5:38',
+    designed: true,
   },
   {
     slug: 'shuffle',
@@ -68,9 +85,11 @@ export const GUIDES: Guide[] = [
     slug: 'magic-retouch',
     product: 'studio-manager',
     title: 'Magic Retouch',
-    blurb: 'Smooth and brighten skin on the faces you choose, and keep the person looking like themselves.',
-    cover: '/studio/retouch-1600.webp',
-    focus: 'center 35%',
+    blurb: 'Smooth and brighten skin, add makeup and fix colour on the faces you choose, and compare before and after.',
+    cover: '/academy/magic-retouch.webp',
+    youtube: 'y9XCVZFE4qc',
+    duration: '4:45',
+    designed: true,
   },
   {
     slug: 'colour',

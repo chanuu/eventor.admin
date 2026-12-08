@@ -497,9 +497,14 @@ nav::-webkit-scrollbar { display: none; }
 .ac-play { position: absolute; top: 50%; left: 50%; width: 58px; height: 58px; margin: -38px 0 0 -29px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #E91E78, #FB5B3C); box-shadow: 0 10px 30px rgba(233,30,120,0.5), 0 0 0 6px rgba(255,255,255,0.12); transition: transform .2s ease; }
 .ac-play svg { width: 24px; height: 24px; fill: #fff; margin-left: 3px; }
 .ac-card.ready:hover .ac-play { transform: scale(1.1); }
+/* A designed cover has its title on the left, so the play button goes in the corner, clear of it. */
+.ac-card.designed .ac-play { top: auto; left: auto; right: 14px; bottom: 16px; margin: 0; width: 50px; height: 50px; }
+.ac-card.designed .ac-play svg { width: 20px; height: 20px; }
 .ac-time { position: absolute; right: 12px; bottom: 14px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,0.7); border-radius: 6px; padding: 4px 8px; font-variant-numeric: tabular-nums; }
 .ac-time.ac-soon { background: rgba(251,191,36,0.16); color: #FCD34D; border: 1px solid rgba(251,191,36,0.35); }
 .ac-body { padding: 16px 18px 20px; }
+.ac-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ac-card.ready .ac-thumb::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #E91E78, #FB5B3C); }
 .ac-body h3 { font-size: 16.5px; margin: 0; }
 .ac-body p { font-size: 14.5px; line-height: 1.6; color: #A2A5AE; margin: 0; }
 
@@ -510,7 +515,7 @@ nav::-webkit-scrollbar { display: none; }
 .ac-modal-head h2 { font-size: 20px; margin: 2px 0 0; }
 .ac-close { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); cursor: pointer; display: grid; place-items: center; }
 .ac-close svg { width: 18px; height: 18px; stroke: #fff; stroke-width: 2; fill: none; stroke-linecap: round; }
-.ac-modal-box video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.ac-modal-box video, .ac-modal-box .ac-yt { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 0; }
 .ac-modal-box > p { font-size: 14.5px; line-height: 1.6; color: #A9ADB8; margin: 0; padding: 14px 22px 18px; }
 
 .ac-help { max-width: 1192px; margin: 40px auto 96px; padding: 34px 36px; border-radius: 20px; background: linear-gradient(120deg, rgba(233,30,120,0.18), rgba(251,91,60,0.10)); border: 1px solid rgba(233,30,120,0.28); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
