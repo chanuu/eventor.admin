@@ -15,3 +15,15 @@
   # to a localhost URL. (netlify.toml values override UI values.)
   NEXT_PUBLIC_ADMIN_URL = "https://app.eventorcrm.com"
   NEXT_PUBLIC_PORTAL_URL = "https://portal.eventorcrm.com"
+
+# The getting-started guides are saved, not opened, so the Download buttons can fetch
+# them in a hidden frame without stopping the installer download (see DownloadButton.tsx).
+[[headers]]
+  for = "/guides/studio-manager-getting-started.pdf"
+  [headers.values]
+    Content-Disposition = 'attachment; filename="Studio Manager - Getting Started.pdf"'
+
+[[headers]]
+  for = "/guides/studio-manager-getting-started-sinhala.pdf"
+  [headers.values]
+    Content-Disposition = 'attachment; filename="Studio Manager - Getting Started (Sinhala).pdf"'
