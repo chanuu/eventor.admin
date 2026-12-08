@@ -58,9 +58,11 @@ export default function AcademyLibrary() {
                 <h2>{p.title}</h2>
                 <p>{p.lead}</p>
               </div>
-              <span className="ac-count">
-                {guides.length} guides{ready > 0 && ready < guides.length ? ` · ${ready} ready` : ''}
-              </span>
+              {ready > 0 && (
+                <span className="ac-count">
+                  {ready} {ready === 1 ? 'video' : 'videos'}
+                </span>
+              )}
             </div>
             <div className="ac-grid">
               {guides.map((g, i) => <Card key={g.slug} guide={g} n={i + 1} onPlay={play} />)}
@@ -94,15 +96,14 @@ function Card({ guide: g, n, onPlay }: { guide: Guide; n: number; onPlay: (g: Gu
             <span className="ac-thumb-title" role="heading" aria-level={3}>{g.title}</span>
           </>
         )}
-        {ready ? (
+        {/* A guide without its video yet is shown in grey, with nothing to press. */}
+        {ready && (
           <>
             <span className="ac-play" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
             </span>
             {g.duration && !g.designed && <span className="ac-time">{g.duration}</span>}
           </>
-        ) : (
-          <span className="ac-time ac-soon">Coming soon</span>
         )}
       </Tag>
       <div className="ac-body">
