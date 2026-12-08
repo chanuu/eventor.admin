@@ -28,9 +28,8 @@ export default function AcademyPage() {
           sending the album to print. Watch the one you need, then get back to work.
         </p>
         <div className="ac-hero-stats">
-          <span><b>{GUIDES.length}</b> guides</span>
+          <span><b>{GUIDES.filter((g) => g.video || g.youtube).length}</b> video guides</span>
           <span><b>2</b> products</span>
-          <span>English and සිංහල</span>
         </div>
       </header>
 

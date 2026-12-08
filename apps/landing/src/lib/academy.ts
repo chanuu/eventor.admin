@@ -11,7 +11,7 @@
  *   2. Set `duration` on its entry below.
  *   3. Optionally give it its own cover: `cover: '/academy/first-album.webp'` (16:9, 1600x900).
  *
- * A guide without a video still shows, with its cover, title and "Coming soon".
+ * A guide without a video still shows, in grey, with nothing to press.
  * Each guide can be linked to directly: eventorcrm.com/academy#first-album
  */
 

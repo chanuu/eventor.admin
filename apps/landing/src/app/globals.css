@@ -490,7 +490,11 @@ nav::-webkit-scrollbar { display: none; }
 .ac-card.ready .ac-thumb { cursor: pointer; }
 .ac-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .ac-card.ready:hover .ac-thumb img { transform: scale(1.05); }
-.ac-card.soon .ac-thumb img { filter: saturate(0.75) brightness(0.85); }
+.ac-card.soon .ac-thumb img { filter: grayscale(1) brightness(0.8); }
+.ac-card.soon .ac-shade { background: linear-gradient(180deg, rgba(14,15,19,0.15) 0%, rgba(14,15,19,0) 35%, rgba(14,15,19,0.55) 62%, rgba(14,15,19,0.95) 100%); }
+.ac-card.soon .ac-thumb-title { color: #D5D7DD; }
+.ac-card.soon .ac-chip { color: #C9CCD4; }
+.ac-card.soon .ac-body p { color: #7D828E; }
 .ac-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,15,19,0.15) 0%, rgba(14,15,19,0) 35%, rgba(14,15,19,0.55) 62%, rgba(14,15,19,0.95) 100%), linear-gradient(120deg, rgba(233,30,120,0.28), transparent 55%); }
 .ac-chip { position: absolute; top: 12px; left: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px; color: #fff; background: rgba(14,15,19,0.6); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 5px 11px; }
 .ac-thumb-title { position: absolute; left: 16px; right: 90px; bottom: 14px; font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
@@ -501,7 +505,6 @@ nav::-webkit-scrollbar { display: none; }
 .ac-card.designed .ac-play { top: auto; left: auto; right: 14px; bottom: 16px; margin: 0; width: 50px; height: 50px; }
 .ac-card.designed .ac-play svg { width: 20px; height: 20px; }
 .ac-time { position: absolute; right: 12px; bottom: 14px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,0.7); border-radius: 6px; padding: 4px 8px; font-variant-numeric: tabular-nums; }
-.ac-time.ac-soon { background: rgba(251,191,36,0.16); color: #FCD34D; border: 1px solid rgba(251,191,36,0.35); }
 .ac-body { padding: 16px 18px 20px; }
 .ac-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ac-card.ready .ac-thumb::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #E91E78, #FB5B3C); }
